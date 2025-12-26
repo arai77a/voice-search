@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>薬剤検索</title>
+  <base href="/yk/">
+  <link rel="stylesheet" href="/yk/style.css" />
+</head>
+<body>
+  <h1>薬剤検索</h1>
+  <button id="logoutBtn" class="logout-btn">ログアウト</button>
+  
+  <div class="search-container">
+    <div class="input-wrapper">
+      <input id="searchInput" type="text" placeholder="薬剤名を入力または話す" />
+      <select id="labelSelect" style="display:none"></select>
+      <button id="clearInputBtn">×</button>
+    </div>
+    <button id="voiceBtn"><span class="microphone"></span></button>
+    <button id="cameraBtn"><span class="camera"></span></button> 
+  </div>
+  <div id="searchHistory" class="history-container"></div>
+  <div id="clearHistoryWrapper">
+    <button id="clearHistoryBtn">履歴をすべて削除</button>
+  </div>
+  <div id="resultCount"></div>
+  <ul id="suggestions">
+    <li>薬剤名を入力すると候補が表示されます</li>
+    
+  </ul>
+
+<!-- フッター -->
+<footer id="selectedFooter" class="footer-fixed">
+  選択中: <span id="selectedCount">0</span> 件
+</footer>
+
+<!-- 画像プレビュー専用モーダル -->
+<div id="imagePreviewModal" class="modal hidden">
+  <div class="modal-content">
+    <span id="imagePreviewClose" class="close">&times;</span>
+    <h2>画像プレビュー</h2>
+    <img id="imagePreviewImg" style="max-width: 100%; max-height: 300px; margin-bottom: 15px;">
+    <button id="imagePreviewConfirm">この画像で識別する</button>
+    <button id="imagePreviewCancel">キャンセル</button>
+  </div>
+</div>
+
+<!-- モーダル -->
+<div id="modal" class="modal hidden">
+  <div class="modal-content">
+    <h2>選択薬剤</h2>
+    <label for="patientIdInput">患者ID：</label>
+<input type="text" id="patientIdInput" placeholder="患者IDを入力してください" />
+
+    <ul id="selectedList"></ul>
+    <button id="sendBtn">一括送信</button>
+    <button id="closeModal">閉じる</button>
+  </div>
+</div>
+
+<!-- 編集モーダル -->
+<div id="editDrugModal" class="modal hidden">
+  <div class="modal-content">
+    <h2>薬剤の編集</h2>
+    <label>薬剤名: <input type="text" id="editDrugName" required></label><br>
+    <label>用法・用量: <input type="text" id="editDrugUsage"></label><br>
+    <label>投与経路: <input type="text" id="editDrugRoute"></label><br>
+    <label>副作用: <input type="text" id="editDrugSideEffects"></label><br>
+    <label>観察項目: <input type="text" id="editDrugMonitoring"></label><br>
+    <label>混注可否: <input type="text" id="editDrugMixture"></label><br>
+    <label>保存条件: <input type="text" id="editDrugStorage"></label><br>
+    <button id="editDrugBtn">完了</button>
+    <button id="closeModalBtn">閉じる</button>
+  </div>
+</div>
+
+<!-- 追加モーダル -->
+<div id="addDrugModal" class="modal hidden">
+  <div class="modal-content">
+    <h2>薬剤の追加</h2>
+    <label>薬剤名: <input type="text" id="newDrugName" required></label><br>
+    <label>用法・用量: <input type="text" id="newDrugUsage"></label><br>
+    <label>投与経路: <input type="text" id="newDrugRoute"></label><br>
+    <label>副作用: <input type="text" id="newDrugSideEffects"></label><br>
+    <label>観察項目: <input type="text" id="newDrugMonitoring"></label><br>
+    <label>混注可否: <input type="text" id="newDrugMixture"></label><br>
+    <label>保存条件: <input type="text" id="newDrugStorage"></label><br>
+    <button id="submitDrugBtn">追加</button>
+    <button id="closeModalBtn">閉じる</button>
+  </div>
+</div>
+
+
+  <script src="/yk/search.js"></script>
+</body>
+</html>
